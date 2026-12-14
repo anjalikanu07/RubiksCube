@@ -13,13 +13,13 @@ const soundToggleBtn = document.getElementById("sound-toggle");
 let isScrambling = false;
 
 // ===== Subtle Web Audio Turn Click =====
-const SOUND_STORAGE_KEY = "rubiks-sound";
+const SOUND_STORAGE_KEY = "rubiks-sound-v2";
 let soundEnabled = localStorage.getItem(SOUND_STORAGE_KEY) !== "off";
 let audioCtx = null;
 
 function updateSoundButton() {
   if (!soundToggleBtn) return;
-  soundToggleBtn.textContent = soundEnabled ? "🔊 Sound" : "🔇 Muted";
+  soundToggleBtn.textContent = soundEnabled ? "🔊 Sound: On" : "🔇 Sound: Off";
   soundToggleBtn.setAttribute(
     "aria-label",
     soundEnabled ? "Mute turn sound" : "Enable turn sound"
@@ -37,26 +37,69 @@ function getAudioContext() {
   return audioCtx;
 }
 
+let clickNoiseBuffer = null;
+
+function getClickNoiseBuffer(ctx) {
+  if (clickNoiseBuffer && clickNoiseBuffer.sampleRate === ctx.sampleRate) {
+    return clickNoiseBuffer;
+  }
+  const length = Math.floor(ctx.sampleRate * 0.05);
+  const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
+  const data = buffer.getChannelData(0);
+  for (let i = 0; i < length; i++) {
+    data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (length * 0.28));
+  }
+  clickNoiseBuffer = buffer;
+  return buffer;
+}
+
+function triggerClickTone(ctx) {
+  const now = ctx.currentTime;
+
+  // Crisp ABS-plastic friction/snap burst
+  const noise = ctx.createBufferSource();
+  noise.buffer = getClickNoiseBuffer(ctx);
+
+  const filter = ctx.createBiquadFilter();
+  filter.type = "bandpass";
+  filter.frequency.setValueAtTime(1900, now);
+  filter.Q.setValueAtTime(1.6, now);
+
+  const noiseGain = ctx.createGain();
+  noiseGain.gain.setValueAtTime(0.55, now);
+  noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+
+  noise.connect(filter);
+  filter.connect(noiseGain);
+  noiseGain.connect(ctx.destination);
+  noise.start(now);
+
+  // Subtle hollow plastic body click
+  const bodyOsc = ctx.createOscillator();
+  const bodyGain = ctx.createGain();
+  bodyOsc.type = "sine";
+  bodyOsc.frequency.setValueAtTime(190, now);
+  bodyOsc.frequency.exponentialRampToValueAtTime(85, now + 0.025);
+
+  bodyGain.gain.setValueAtTime(0.16, now);
+  bodyGain.gain.exponentialRampToValueAtTime(0.001, now + 0.028);
+
+  bodyOsc.connect(bodyGain);
+  bodyGain.connect(ctx.destination);
+  bodyOsc.start(now);
+  bodyOsc.stop(now + 0.03);
+}
+
 function playTurnClick() {
   if (!soundEnabled) return;
   const ctx = getAudioContext();
   if (!ctx) return;
 
-  const now = ctx.currentTime;
-  const osc = ctx.createOscillator();
-  const gain = ctx.createGain();
-
-  osc.type = "triangle";
-  osc.frequency.setValueAtTime(300, now);
-  osc.frequency.exponentialRampToValueAtTime(110, now + 0.026);
-
-  gain.gain.setValueAtTime(0.08, now);
-  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.028);
-
-  osc.connect(gain);
-  gain.connect(ctx.destination);
-  osc.start(now);
-  osc.stop(now + 0.03);
+  if (ctx.state === "suspended") {
+    ctx.resume().then(() => triggerClickTone(ctx)).catch(() => {});
+    return;
+  }
+  triggerClickTone(ctx);
 }
 
 function playSolvedChime() {
@@ -648,6 +691,7 @@ function snapDraggedLayer(state) {
 }
 
 renderer.domElement.addEventListener("pointerdown", (event) => {
+  if (soundEnabled) getAudioContext();
   if (event.button === 2) {
     orbitVelocity.set(0, 0);
     dragState = {
@@ -991,6 +1035,7 @@ function runAlgorithmSequence(text) {
 document.addEventListener("keydown", (e) => {
   const tag = document.activeElement ? document.activeElement.tagName : "";
   if (tag === "INPUT" || tag === "TEXTAREA") return;
+  if (soundEnabled) getAudioContext();
 
   if (e.code === "Space") {
     e.preventDefault();
@@ -1054,12 +1099,17 @@ updateMoveUI();
 camera.position.set(5.4, 4.6, -5.4);
 camera.lookAt(0, 0, 0);
 
-window.addEventListener("resize", () => {
+function resizeRenderer() {
   if (!container.clientWidth || !container.clientHeight) return;
   camera.aspect = container.clientWidth / container.clientHeight;
   camera.updateProjectionMatrix();
   renderer.setSize(container.clientWidth, container.clientHeight);
-});
+}
+
+window.addEventListener("resize", resizeRenderer);
+if (typeof ResizeObserver !== "undefined") {
+  new ResizeObserver(resizeRenderer).observe(container);
+}
 
 function animate() {
   requestAnimationFrame(animate);

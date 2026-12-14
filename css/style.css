@@ -50,6 +50,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 /* ===== Header & Navigation ===== */
@@ -135,22 +136,32 @@ nav a.active {
 .nav-actions {
   display: flex;
   align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
   gap: 10px;
 }
 
 .theme-toggle {
   margin: 0;
-  padding: 6px 12px;
+  padding: 7px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-size: 0.84rem;
   font-weight: 600;
-  border-radius: 8px;
+  border-radius: 999px;
   background: var(--bg-elevated);
   color: var(--text-primary);
   border: 1px solid var(--border-subtle);
   cursor: pointer;
   transition:
     background 0.2s,
-    border-color 0.2s;
+    border-color 0.2s,
+    color 0.2s;
+}
+
+.theme-toggle svg {
+  flex-shrink: 0;
 }
 
 .theme-toggle:hover {
@@ -1202,10 +1213,43 @@ footer {
   header {
     justify-content: center;
     text-align: center;
+    padding: 12px 14px;
   }
 
   nav ul {
     flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  nav a {
+    padding: 6px 10px;
+    font-size: 0.86rem;
+  }
+
+  main {
+    padding: 0 14px;
+  }
+
+  .home-hero {
+    padding: 22px 16px;
+  }
+
+  .home-hero h2 {
+    font-size: 1.75rem;
+  }
+
+  .home-hero-visual img {
+    width: 130px;
+    height: 130px;
+  }
+
+  .timer-card {
+    padding: 18px 14px;
+  }
+
+  .scramble-bar {
+    flex-wrap: wrap;
+    justify-content: center;
   }
 
   #time-display {
@@ -1214,5 +1258,13 @@ footer {
 
   #stats {
     grid-template-columns: 1fr;
+  }
+
+  section.step-card {
+    padding: 16px;
+  }
+
+  .algorithm {
+    flex-wrap: wrap;
   }
 }
