@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rubik's Cube Hub</title>
+  <link rel="icon" type="image/png" href="assets/images/favicon.png?v=4">
+  <link rel="shortcut icon" type="image/png" href="assets/images/favicon.png?v=4">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <header>
+    <h1>
+      <img src="assets/images/logo.png?v=4" alt="Rubik's Cube Hub logo" class="brand-logo">
+      Rubik’s Cube Hub
+    </h1>
+    <div class="nav-actions">
+      <nav>
+        <ul>
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="play.html">Play</a></li>
+          <li><a href="timer.html">Timer</a></li>
+          <li><a href="learn.html">Learn</a></li>
+        </ul>
+      </nav>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark mode">🌙 Dark</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="home-hero">
+      <div class="home-hero-copy">
+        <span class="hero-badge">3D Simulator • Speedcubing Timer • 7-Step Guide</span>
+        <h2>Master the Rubik’s Cube</h2>
+        <p>Practice on a responsive 3D cube with natural mouse controls, time your solves with WCA-style scrambles, and learn layer-by-layer algorithms.</p>
+        <div class="home-cta-row">
+          <a href="play.html" class="cta-btn primary">Launch 3D Cube →</a>
+          <a href="timer.html" class="cta-btn secondary">Open Timer</a>
+        </div>
+        <div class="home-highlights">
+          <span>360° Free Orbit</span>
+          <span>Auto Solve Detection</span>
+          <span>Offline Ready</span>
+        </div>
+      </div>
+
+      <div class="home-hero-visual">
+        <img src="assets/images/logo.png?v=4" alt="3D Rubik's Cube preview">
+        <div class="visual-badges">
+          <span>Drag to Turn</span>
+          <span>Ao5 &amp; Ao12</span>
+          <span>7 Steps</span>
+        </div>
+      </div>
+    </section>
+
+    <div id="modules">
+      <div class="module">
+        <div>
+          <span class="module-tag">Interactive 3D</span>
+          <h3>Play</h3>
+          <p>Drag any sticker to turn layers smoothly, orbit freely in 360°, and track every solve.</p>
+          <ul class="module-features">
+            <li>Auto solve timer &amp; solved detection</li>
+            <li>Undo, Redo &amp; algorithm runner</li>
+            <li>Move notation history &amp; sound</li>
+          </ul>
+        </div>
+        <a href="play.html">Launch 3D Cube</a>
+      </div>
+
+      <div class="module">
+        <div>
+          <span class="module-tag">Speedcubing</span>
+          <h3>Timer</h3>
+          <p>Time physical or virtual solves with WCA-style Spacebar hold-to-ready controls.</p>
+          <ul class="module-features">
+            <li>20-move random scrambles</li>
+            <li>Best, Ao5 &amp; Ao12 averages</li>
+            <li>Saved session solve history</li>
+          </ul>
+        </div>
+        <a href="timer.html">Open Timer</a>
+      </div>
+
+      <div class="module">
+        <div>
+          <span class="module-tag">Beginner Method</span>
+          <h3>Learn</h3>
+          <p>Follow a structured 7-step layer-by-layer tutorial with visual diagrams and tips.</p>
+          <ul class="module-features">
+            <li>Quick move notation legend</li>
+            <li>One-click algorithm copy</li>
+            <li>Saved step completion progress</li>
+          </ul>
+        </div>
+        <a href="learn.html">Start Learning</a>
+      </div>
+    </div>
+
+    <div class="workflow-strip">
+      <div class="workflow-step">
+        <span class="workflow-num">1</span>
+        <div>
+          <strong>Learn the Steps</strong>
+          <span>Follow the 7-step beginner guide and copy algorithms.</span>
+        </div>
+      </div>
+      <div class="workflow-step">
+        <span class="workflow-num">2</span>
+        <div>
+          <strong>Practice in 3D</strong>
+          <span>Scramble the virtual cube and test moves interactively.</span>
+        </div>
+      </div>
+      <div class="workflow-step">
+        <span class="workflow-num">3</span>
+        <div>
+          <strong>Track Your Speed</strong>
+          <span>Use the timer to beat your personal best and Ao5/Ao12.</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 Rubik’s Cube Hub</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+
+</html>

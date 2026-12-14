@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rubik's Cube Hub - Play</title>
+  <link rel="icon" type="image/png" href="assets/images/favicon.png?v=4" />
+  <link rel="shortcut icon" type="image/png" href="assets/images/favicon.png?v=4" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-panel: #ffffff;
+      --bg-stage: radial-gradient(circle at 50% 42%, #ffffff 0%, #eef2f7 68%, #e2e8f0 100%);
+      --border-subtle: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-primary: #0f172a;
+      --text-muted: #475569;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --btn-secondary: #f1f5f9;
+      --btn-secondary-hover: #e2e8f0;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #090d16;
+      --bg-panel: #111827;
+      --bg-stage: radial-gradient(circle at 50% 42%, #1e293b 0%, #0f172a 68%, #090d16 100%);
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --text-primary: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --btn-secondary: #1e293b;
+      --btn-secondary-hover: #293548;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: var(--bg-panel);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 0;
+      margin: 0;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 7px 14px;
+      border-radius: 8px;
+      transition: color 0.2s, background 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--text-primary);
+      background: var(--btn-secondary);
+    }
+
+    nav a.active {
+      color: #ffffff;
+      background: var(--accent);
+    }
+
+    main.play-workspace {
+      width: 100%;
+      max-width: 1020px;
+      margin: 20px auto;
+      padding: 0 20px;
+      flex: 1;
+      text-align: left;
+      display: grid;
+      grid-template-columns: 560px 1fr;
+      align-items: stretch;
+      gap: 22px;
+    }
+
+    .stage-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hud-overlay {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      z-index: 8;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .hud-stats {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      pointer-events: auto;
+    }
+
+    .stat-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .stat-pill strong {
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sound-pill {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin: 0;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .sound-pill:hover {
+      background: var(--btn-secondary-hover);
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+      transform: none;
+    }
+
+    .side-panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 20px;
+      height: 560px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+    }
+
+    .panel-header {
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .panel-header h2 {
+      margin: 0 0 3px;
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .panel-header span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    #cube-stage {
+      position: relative;
+      width: 560px;
+      height: 560px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--bg-stage);
+      border: 1px solid var(--border-strong);
+      box-shadow:
+        0 18px 40px rgba(15, 23, 42, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    #cube-container {
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      max-height: none;
+      margin: 0;
+      background: transparent;
+      border: none;
+    }
+
+    .controls {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin: 0;
+    }
+
+    .controls button.primary {
+      grid-column: 1 / -1;
+    }
+
+    .controls button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 14px;
+      margin: 0;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--btn-secondary);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .controls button:hover {
+      background: var(--btn-secondary-hover);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+      color: var(--text-primary);
+    }
+
+    .controls button:active {
+      transform: translateY(0);
+    }
+
+    .controls button.primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.32);
+    }
+
+    .controls button.primary:hover {
+      background: var(--accent-hover);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(59, 130, 246, 0.42);
+    }
+
+    .controls button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    #solved-banner {
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      display: none;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: var(--bg-panel);
+      border: 1px solid #22c55e;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.14);
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+
+    #solved-banner.visible {
+      display: flex;
+    }
+
+    .solved-badge {
+      background: #16a34a;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    #solved-banner button {
+      padding: 5px 11px;
+      font-size: 0.8rem;
+      border-radius: 7px;
+      border: none;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .alg-form {
+      display: flex;
+      gap: 8px;
+    }
+
+    .alg-form input {
+      flex: 1;
+      min-width: 0;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-subtle);
+      background: var(--btn-secondary);
+      color: var(--text-primary);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.86rem;
+    }
+
+    .alg-form input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .alg-form button {
+      margin: 0;
+      padding: 9px 14px;
+      font-size: 0.86rem;
+      border-radius: 9px;
+    }
+
+    .move-history-wrap {
+      width: 100%;
+      flex: 1;
+      min-height: 76px;
+      background: var(--btn-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow: hidden;
+    }
+
+    .move-history-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    #move-history {
+      display: flex;
+      flex-wrap: wrap;
+      align-content: flex-start;
+      gap: 6px;
+      overflow-y: auto;
+      padding: 2px 0;
+      flex: 1;
+    }
+
+    .move-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      flex-shrink: 0;
+    }
+
+    .move-history-empty {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .hints-bar {
+      width: 100%;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px 12px;
+    }
+
+    .hint-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .hint-item kbd {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      background: var(--btn-secondary);
+      border: 1px solid var(--border-subtle);
+      border-bottom-width: 2px;
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    footer {
+      text-align: center;
+      background: var(--bg-panel);
+      border-top: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      padding: 14px;
+      margin-top: auto;
+    }
+
+    @media (max-width: 900px) {
+      main.play-workspace {
+        grid-template-columns: 1fr;
+        max-width: 560px;
+      }
+
+      .side-panel {
+        height: auto;
+      }
+    }
+
+    @media (max-width: 640px) {
+      header {
+        justify-content: center;
+        text-align: center;
+      }
+
+      #cube-stage {
+        width: 90vw;
+        height: 90vw;
+        max-width: 560px;
+        max-height: 560px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>
+      <img src="assets/images/logo.png?v=4" alt="Rubik's Cube Hub logo" class="brand-logo" />
+      Rubik’s Cube Hub
+    </h1>
+    <div class="nav-actions">
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="play.html" class="active">Play</a></li>
+          <li><a href="timer.html">Timer</a></li>
+          <li><a href="learn.html">Learn</a></li>
+        </ul>
+      </nav>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark mode">🌙 Dark</button>
+    </div>
+  </header>
+
+  <main class="play-workspace">
+    <div class="stage-column">
+      <div id="cube-stage">
+        <div class="hud-overlay">
+          <div class="hud-stats">
+            <div class="stat-pill">Time <strong id="solve-timer">00:00.0</strong></div>
+            <div class="stat-pill">Moves <strong id="move-count">0</strong></div>
+          </div>
+          <button id="sound-toggle" class="sound-pill" type="button" aria-label="Toggle turn sound">🔊 Sound</button>
+        </div>
+
+        <div id="solved-banner" role="status" aria-live="polite">
+          <span class="solved-badge">Solved!</span>
+          <span id="solved-summary">00:00.0 in 0 moves</span>
+          <button id="solved-scramble-btn" type="button">Scramble</button>
+        </div>
+        <div id="cube-container"></div>
+      </div>
+    </div>
+
+    <aside class="side-panel">
+      <div class="panel-header">
+        <h2>3D Cube Simulator</h2>
+        <span>Drag a sticker to turn, drag background to orbit</span>
+      </div>
+
+      <div class="controls">
+        <button id="scramble-btn" class="primary">Scramble</button>
+        <button id="undo-btn" disabled>Undo</button>
+        <button id="redo-btn" disabled>Redo</button>
+        <button id="reset-view-btn">Center View</button>
+        <button id="reset-btn">Reset Cube</button>
+      </div>
+
+      <form id="alg-form" class="alg-form">
+        <input id="alg-input" type="text" placeholder="Run moves e.g. R U R' U'" aria-label="Algorithm moves" />
+        <button type="submit">Run</button>
+      </form>
+
+      <div class="move-history-wrap">
+        <span class="move-history-label">Move History</span>
+        <div id="move-history">
+          <span class="move-history-empty">Drag a sticker or press U D L R F B</span>
+        </div>
+      </div>
+
+      <div class="hints-bar">
+        <div class="hint-item"><span>Turn layer</span><kbd>Drag</kbd></div>
+        <div class="hint-item"><span>Orbit cube</span><kbd>Drag bg</kbd></div>
+        <div class="hint-item"><span>Scramble</span><kbd>Space</kbd></div>
+        <div class="hint-item"><span>Undo</span><kbd>Backspace</kbd></div>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    <p>© 2025 Rubik’s Cube Hub</p>
+  </footer>
+
+  <script src="libs/three.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/play.js"></script>
+</body>
+</html>

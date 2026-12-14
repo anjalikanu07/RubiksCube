@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rubik's Cube Hub - Timer</title>
+  <link rel="icon" type="image/png" href="assets/images/favicon.png?v=4">
+  <link rel="shortcut icon" type="image/png" href="assets/images/favicon.png?v=4">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <header>
+    <h1>
+      <img src="assets/images/logo.png?v=4" alt="Rubik's Cube Hub logo" class="brand-logo">
+      Rubik’s Cube Hub
+    </h1>
+    <div class="nav-actions">
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="play.html">Play</a></li>
+          <li><a href="timer.html" class="active">Timer</a></li>
+          <li><a href="learn.html">Learn</a></li>
+        </ul>
+      </nav>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark mode">🌙 Dark</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-hero">
+      <!-- <span class="hero-badge">Speedcubing Stopwatch</span> -->
+      <h2>Speedcubing Timer</h2>
+      <p>Hold Spacebar until the timer turns green, release to start, and track your Best, Ao5, and Ao12.</p>
+    </div>
+
+    <div class="timer-workspace">
+      <div class="timer-card">
+        <div class="scramble-bar">
+          <div id="scramble-display">Scramble: </div>
+          <button id="new-scramble-btn" class="new-scramble-btn" type="button">New</button>
+        </div>
+
+        <div class="timer-readout-wrap">
+          <div id="time-display">00:00.00</div>
+          <span id="timer-status" class="timer-status-pill">Hold Spacebar or click Start</span>
+        </div>
+
+        <div class="controls">
+          <button id="start-stop-btn" type="button">Start</button>
+          <button id="reset-btn" class="secondary" type="button">Reset</button>
+        </div>
+
+        <div id="stats">
+          <div class="stat-card">
+            <span class="stat-label">Best Time</span>
+            <span id="best-time">--</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Average of 5</span>
+            <span id="avg-time">--</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Average of 12</span>
+            <span id="avg12-time">--</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="timer-history-card">
+        <div class="history-header">
+          <h3>Session Solves <span id="solve-count" class="history-count">0</span></h3>
+          <button id="clear-history-btn" class="clear-history-btn" type="button">Clear</button>
+        </div>
+        <ul id="solve-list" class="solve-list">
+          <li class="solve-empty">No solves recorded yet.</li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 Rubik’s Cube Hub</p>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/timer.js" defer></script>
+</body>
+
+</html>

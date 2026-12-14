@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rubik's Cube Hub - Learn</title>
+  <link rel="icon" type="image/png" href="assets/images/favicon.png?v=4">
+  <link rel="shortcut icon" type="image/png" href="assets/images/favicon.png?v=4">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <header>
+    <h1>
+      <img src="assets/images/logo.png?v=4" alt="Rubik's Cube Hub logo" class="brand-logo">
+      Rubik’s Cube Hub
+    </h1>
+    <div class="nav-actions">
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="play.html">Play</a></li>
+          <li><a href="timer.html">Timer</a></li>
+          <li><a href="learn.html" class="active">Learn</a></li>
+        </ul>
+      </nav>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark mode">🌙 Dark</button>
+    </div>
+  </header>
+
+  <main class="learn-main">
+    <div class="page-hero">
+      <span class="hero-badge">7-Step Beginner Guide</span>
+      <h2>Learn to Solve the Rubik’s Cube</h2>
+      <p>Follow the layer-by-layer method below. Reveal algorithms, copy moves, and track your progress.</p>
+    </div>
+
+    <div class="learn-progress-card">
+      <div class="learn-progress-top">
+        <strong>Your Progress: <span id="learn-progress-text">0 / 7 steps completed</span></strong>
+        <button id="reset-progress-btn" class="reset-progress-btn" type="button">Reset Progress</button>
+      </div>
+      <div class="progress-track">
+        <div id="learn-progress-fill" class="progress-fill"></div>
+      </div>
+    </div>
+
+    <div class="notation-card">
+      <h3>Quick Move Notation</h3>
+      <div class="notation-grid">
+        <span class="notation-chip"><code>R / L</code> Right / Left</span>
+        <span class="notation-chip"><code>U / D</code> Up / Down</span>
+        <span class="notation-chip"><code>F / B</code> Front / Back</span>
+        <span class="notation-chip"><code>'</code> Counter-clockwise (e.g. R')</span>
+        <span class="notation-chip"><code>2</code> 180° double turn (e.g. F2)</span>
+      </div>
+    </div>
+
+    <section class="step-card" data-step="1">
+      <div class="step-header">
+        <div class="step-title-group">
+          <span class="step-badge">Step 1</span>
+          <h3>White Cross</h3>
+        </div>
+        <button class="complete-btn" type="button">Mark Complete</button>
+      </div>
+      <div class="step-body">
+        <img src="assets/images/step1.png" alt="White Edges" class="step-image">
+        <div class="step-content">
+          <p>Form a white cross on the top face, making sure each white edge's side color matches the center piece below it.</p>
+          <div class="step-actions">
+            <button class="reveal-btn" type="button" aria-expanded="false">Show Algorithm</button>
+            <a href="play.html" class="practice-link">Practice in 3D →</a>
+          </div>
+          <div class="algorithm">
+            <code>No fixed algorithm — solve intuitively.</code>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="step-card" data-step="2">
+      <div class="step-header">
+        <div class="step-title-group">
+          <span class="step-badge">Step 2</span>
+          <h3>White Corners</h3>
+        </div>
+        <button class="complete-btn" type="button">Mark Complete</button>
+      </div>
+      <div class="step-body">
+        <img src="assets/images/step2.png" alt="First Layer" class="step-image">
+        <div class="step-content">
+          <p>Position a white corner below its target slot and repeat the 4-move sequence until it locks into the first layer.</p>
+          <div class="step-actions">
+            <button class="reveal-btn" type="button" aria-expanded="false">Show Algorithm</button>
+            <a href="play.html" class="practice-link">Practice in 3D →</a>
+          </div>
+          <div class="algorithm">
+            <code>R' D' R D</code>
+            <button class="copy-btn" type="button">Copy</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="step-card" data-step="3">
+      <div class="step-header">
+        <div class="step-title-group">
+          <span class="step-badge">Step 3</span>
+          <h3>Middle Layer Edges</h3>
+        </div>
+        <button class="complete-btn" type="button">Mark Complete</button>
+      </div>
+      <div class="step-body">
+        <img src="assets/images/step3.png" alt="Middle Layer" class="step-image">
+        <div class="step-content">
+          <p>Flip the cube so Yellow is on top and insert non-yellow edge pieces into the middle layer slots.</p>
+          <div class="step-actions">
+            <button class="reveal-btn" type="button" aria-expanded="false">Show Algorithm</button>
+            <a href="play.html" class="practice-link">Practice in 3D →</a>
+          </div>
+          <div class="algorithm">
+            <code>U R U' R' U' F' U F</code>
+            <button class="copy-btn" type="button">Copy</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="step-card" data-step="4">
+      <div class="step-header">
+        <div class="step-title-group">
+          <span class="step-badge">Step 4</span>
+          <h3>Yellow Cross</h3>
+        </div>
+        <button class="complete-btn" type="button">Mark Complete</button>
+      </div>
+      <div class="step-body">
+        <img src="assets/images/step4.png" alt="Yellow Cross" class="step-image">
+        <div class="step-content">
+          <p>Form a yellow cross on the top face by repeating this sequence from the dot, L-shape, or horizontal bar.</p>
+          <div class="step-actions">
+            <button class="reveal-btn" type="button" aria-expanded="false">Show Algorithm</button>
+            <a href="play.html" class="practice-link">Practice in 3D →</a>
+          </div>
+          <div class="algorithm">
+            <code>F R U R' U' F'</code>
+            <button class="copy-btn" type="button">Copy</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="step-card" data-step="5">
+      <div class="step-header">
+        <div class="step-title-group">
+          <span class="step-badge">Step 5</span>
+          <h3>Orient Yellow Corners</h3>
+        </div>
+        <button class="complete-btn" type="button">Mark Complete</button>
+      </div>
+      <div class="step-body">
+        <img src="assets/images/step5.png" alt="Swap Edges" class="step-image">
+        <div class="step-content">
+          <p>Rotate the top layer and apply Sune until all four yellow corners have their yellow sticker facing up.</p>
+          <div class="step-actions">
+            <button class="reveal-btn" type="button" aria-expanded="false">Show Algorithm</button>
+            <a href="play.html" class="practice-link">Practice in 3D →</a>
+          </div>
+          <div class="algorithm">
+            <code>R U R' U R U2 R'</code>
+            <button class="copy-btn" type="button">Copy</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="step-card" data-step="6">
+      <div class="step-header">
+        <div class="step-title-group">
+          <span class="step-badge">Step 6</span>
+          <h3>Position Yellow Corners</h3>
+        </div>
+        <button class="complete-btn" type="button">Mark Complete</button>
+      </div>
+      <div class="step-body">
+        <img src="assets/images/step6.png" alt="Cycle Corners" class="step-image">
+        <div class="step-content">
+          <p>Place a solved corner at the front-right and cycle the remaining three yellow corners into their matching spots.</p>
+          <div class="step-actions">
+            <button class="reveal-btn" type="button" aria-expanded="false">Show Algorithm</button>
+            <a href="play.html" class="practice-link">Practice in 3D →</a>
+          </div>
+          <div class="algorithm">
+            <code>U R U' L' U R' U' L</code>
+            <button class="copy-btn" type="button">Copy</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="step-card" data-step="7">
+      <div class="step-header">
+        <div class="step-title-group">
+          <span class="step-badge">Step 7</span>
+          <h3>Position Yellow Edges</h3>
+        </div>
+        <button class="complete-btn" type="button">Mark Complete</button>
+      </div>
+      <div class="step-body">
+        <img src="assets/images/step7.png" alt="Orient Corners" class="step-image">
+        <div class="step-content">
+          <p>Cycle the final three yellow edges with the solved face in back to complete the Rubik’s Cube.</p>
+          <div class="step-actions">
+            <button class="reveal-btn" type="button" aria-expanded="false">Show Algorithm</button>
+            <a href="play.html" class="practice-link">Practice in 3D →</a>
+          </div>
+          <div class="algorithm">
+            <code>F2 U L R' F2 L' R U F2</code>
+            <button class="copy-btn" type="button">Copy</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="image-lightbox" class="lightbox-overlay" role="dialog" aria-modal="true" aria-label="Step diagram preview">
+    <div class="lightbox-card">
+      <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close preview">×</button>
+      <img id="lightbox-img" src="" alt="">
+      <div id="lightbox-caption" class="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 Rubik’s Cube Hub</p>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/learn.js" defer></script>
+</body>
+
+</html>
