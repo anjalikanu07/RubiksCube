@@ -4,7 +4,7 @@ A modern, responsive, offline-ready 3D Rubik’s Cube web application featuring 
 
 ## 🔗 Repository & Demo
 👉 **GitHub:** https://github.com/anjalikanu07/RubiksCube  
- Live Link: https://rubikscube7.netlify.app/
+👉 **Live Link:** https://rubikscube7.netlify.app/
 
 ## 🛠️ Tech Stack
 - **HTML5**
